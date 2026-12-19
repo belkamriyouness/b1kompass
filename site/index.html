@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#5343cd" />
+    <title>B1 Kompass · Demo</title>
+    <link
+      rel="icon"
+      href="favicon.ico?v=book03"
+      sizes="16x16 32x32 48x48 64x64"
+    />
+    <link
+      rel="icon"
+      href="favicon-32.png?v=book03"
+      type="image/png"
+      sizes="32x32"
+    />
+    <link
+      rel="icon"
+      href="favicon.svg?v=book03"
+      type="image/svg+xml"
+      sizes="any"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="apple-touch-icon.png?v=book03"
+      sizes="180x180"
+    />
+    <link rel="stylesheet" href="styles.css?v=worker1" />
+    <link rel="stylesheet" href="print-guide.css?v=worker1" />
+    <script src="theme.js"></script>
+    <script defer src="countdown.js"></script>
+    <script defer src="data.js?v=worker1"></script>
+
+    <script defer src="corrections.js?v=worker1"></script>
+    <script defer src="guides.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="print-guide.js?v=worker1"></script>
+    <script defer src="app.js?v=worker1"></script>
+    <script defer src="audio.js"></script>
+    <script defer src="responsive.js"></script>
+    <script defer src="languages.js?v=worker1"></script>
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      class="reader-filters"
+      aria-hidden="true"
+      focusable="false"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <filter id="reader-ink" color-interpolation-filters="sRGB">
+          <feConvolveMatrix
+            order="3"
+            kernelMatrix="0 -1 0 -1 12 -1 0 -1 0"
+            divisor="8"
+            preserveAlpha="true"
+          />
+        </filter>
+        <filter id="reader-contrast" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR
+              type="gamma"
+              amplitude="1.04"
+              exponent="1.82"
+              offset="-0.015"
+            />
+            <feFuncG
+              type="gamma"
+              amplitude="1.04"
+              exponent="1.82"
+              offset="-0.015"
+            />
+            <feFuncB
+              type="gamma"
+              amplitude="1.04"
+              exponent="1.82"
+              offset="-0.015"
+            />
+          </feComponentTransfer>
+          <feConvolveMatrix
+            order="3"
+            kernelMatrix="0 -1 0 -1 10 -1 0 -1 0"
+            divisor="6"
+            preserveAlpha="true"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <aside class="sidebar">
+      <a class="brand" href="#home"
+        ><img
+          class="brand-mark"
+          src="favicon.svg?v=book03"
+          alt=""
+          width="46"
+          height="46"
+        /><span>B1 Kompass<small>DEIN LERNPLATZ</small></span></a
+      >
+      <button
+        id="nav-toggle"
+        class="btn small"
+        aria-label="Menü öffnen"
+        aria-controls="main-nav"
+        aria-expanded="false"
+      >
+        ☰ Menü
+      </button>
+      <div class="nav-label">DEINE VORBEREITUNG</div>
+      <nav id="main-nav" aria-label="Hauptnavigation">
+        <a href="#home" data-nav="home"><span>⌂</span> Übersicht</a>
+        <a href="#library" data-nav="library"
+          ><span>▤</span> Prüfungssammlung <b id="nav-count"></b
+        ></a>
+        <a href="#guides" data-nav="guides"
+          ><span>✎</span> Aufbau & Redemittel</a
+        >
+        <a href="#progress" data-nav="progress"
+          ><span>◷</span> Mein Fortschritt</a
+        >
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-label">SCHRITT FÜR SCHRITT</div>
+        <p>Jeden Tag ein Stück weiter.</p>
+      </div>
+    </aside>
+    <div class="app-body">
+      <header class="topbar">
+        <span id="breadcrumb">Mein Lernplatz</span>
+        <div class="topbar-actions">
+          <select id="language" aria-label="Sprache" dir="ltr">
+            <option value="de">Deutsch</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="ar">العربية</option></select
+          ><button
+            id="theme-toggle"
+            class="btn small"
+            type="button"
+            aria-label="Dunkelmodus einschalten"
+            aria-pressed="false"
+          >
+            ☾ Dunkel
+          </button>
+        </div>
+      </header>
+      <div id="save-state" role="alert"></div>
+      <main id="main" tabindex="-1"></main>
+      <footer>
+        <span
+          >© 2026 B1 Kompass · Eigene Inhalte vorbehalten. Rechte an
+          Fremdmaterial liegen bei den jeweiligen Urhebern.</span
+        ><a href="#sources">Quellen & Lösungen</a>
+      </footer>
+    </div>
+    <div id="toast" role="status"></div>
+    <input
+      id="import-file"
+      type="file"
+      accept="application/json,.json"
+      hidden
+    />
+  </body>
+</html>

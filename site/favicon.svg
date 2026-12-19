@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>B1 Kompass</title>
+  <rect width="64" height="64" rx="15" fill="#eeedff"/>
+  <path fill="#5343cd" d="M6 16Q20 12 30 20V51Q18 44 6 48Z"/>
+  <path fill="#191e33" d="M34 20Q44 12 58 16V25Q45 22 34 29Z"/>
+  <path fill="#ed3547" d="M34 31Q45 24 58 27V36Q45 33 34 40Z"/>
+  <path fill="#ffbd35" d="M34 42Q45 35 58 38V48Q45 44 34 51Z"/>
+</svg>

@@ -1,0 +1,160 @@
+.print-guide {
+  display: none;
+}
+@page guide {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  body:has(.print-guide) {
+    page: guide;
+    margin: 0;
+    color-scheme: light;
+  }
+  body:has(.print-guide)
+    :is(.reader-filters, #toast, #save-state, .page-heading, .guide-layout) {
+    display: none !important;
+  }
+  body:has(.print-guide) :is(.app-body, main) {
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    max-width: none;
+  }
+  .print-guide {
+    display: block;
+    font:
+      11.5pt/1.42 Arial,
+      sans-serif;
+    text-align: left;
+  }
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    min-height: 295mm;
+    padding: 15mm 17mm 12mm;
+  }
+  .sheet + .sheet {
+    break-before: page;
+  }
+  .sheet-head,
+  .sheet-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sheet-head {
+    border-bottom: 1.6pt solid #5045b6;
+    padding-bottom: 3mm;
+    font-size: 11pt;
+  }
+  .sheet-head span {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+    font-weight: bold;
+    font-size: 13pt;
+  }
+  .sheet-head b {
+    text-transform: uppercase;
+    letter-spacing: 1pt;
+    font-size: 9pt;
+  }
+  .sheet-head img {
+    width: 8mm;
+    height: 8mm;
+  }
+  .sheet h2 {
+    font:
+      bold 23pt/1.12 Arial,
+      sans-serif;
+    margin: 7mm 0 3mm;
+    letter-spacing: -0.6pt;
+  }
+  .sheet h3 {
+    font-size: 14pt;
+    margin: 6mm 0 2.5mm;
+    break-after: avoid;
+  }
+  .sheet-meta {
+    font-weight: bold;
+    margin-bottom: 4mm;
+  }
+  .sheet ol {
+    margin: 0;
+    padding-left: 7mm;
+  }
+  .sheet li {
+    padding-left: 1.5mm;
+    margin: 1mm 0;
+  }
+  .sheet li::marker {
+    font-weight: bold;
+  }
+  .sheet-row {
+    display: grid;
+    grid-template-columns: 49mm 1fr;
+    gap: 5mm;
+    border-top: 0.6pt solid #b1b5c6;
+    padding: 3.2mm 0;
+    break-inside: avoid;
+  }
+  .sheet-row b {
+    font-size: 10.5pt;
+  }
+  .sheet-row div,
+  .sheet-example {
+    white-space: pre-line;
+  }
+  .sheet-grammar {
+    margin-top: 2mm;
+  }
+  .sheet-grammar strong {
+    text-decoration: underline;
+    text-underline-offset: 2pt;
+  }
+  .sheet-tip {
+    font-size: 10.5pt;
+    font-style: italic;
+  }
+  .sheet-example {
+    border-left: 2pt solid #5045b6;
+    padding-left: 5mm;
+    break-inside: avoid;
+  }
+  .sheet-notes {
+    font-size: 10pt;
+    padding-top: 6mm;
+    flex: 1;
+    break-inside: avoid;
+  }
+  .sheet-notes i {
+    display: block;
+    height: 9mm;
+    border-bottom: 0.6pt solid #b1b5c6;
+  }
+  .sheet-source {
+    margin-top: 4mm;
+    font-size: 9pt;
+  }
+  .sheet-foot {
+    margin-top: auto;
+    border-top: 0.8pt solid #777d9a;
+    padding-top: 2.5mm;
+    font-size: 9pt;
+  }
+  .sheet-source + .sheet-foot {
+    margin-top: 4mm;
+  }
+  .sprechen-2 .sheet {
+    font-size: 11pt;
+    line-height: 1.32;
+  }
+  .sprechen-2 .sheet-notes {
+    display: none;
+  }
+  .sprechen-2 .sheet-source {
+    margin-top: auto;
+    padding-top: 4mm;
+  }
+}
